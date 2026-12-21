@@ -77,6 +77,7 @@ enum Commands {
 fn main() -> Result<()> {
     // Only fails if a provider is already installed, which cannot happen on the single
     // call in a fresh process.
+    #[allow(deprecated)]
     rustls::crypto::ring::default_provider()
         .install_default()
         .expect("rustls crypto provider already installed");
