@@ -144,7 +144,7 @@ fn format_rate_display(
     };
 
     format!(
-        "🔥\u{200B}{}{}{}{}",
+        "🔥{}{}{}{}",
         colored_rate, primary_eta, limit_str, seven_day_suffix
     )
 }
@@ -152,7 +152,7 @@ fn format_rate_display(
 /// Format ETA-only mode: time remaining before hitting limit
 fn format_eta_only(burn_rate: &BurnRate, thresholds: &Thresholds) -> Option<String> {
     if burn_rate.is_at_limit {
-        return Some("⏱\u{200B}limit".to_string());
+        return Some("⏱limit".to_string());
     }
 
     // Only the danger band shows the time to the limit; the warning band shows the plain
@@ -191,7 +191,7 @@ fn format_eta_only(burn_rate: &BurnRate, thresholds: &Thresholds) -> Option<Stri
     }
 
     Some(format!(
-        "⏱\u{200B}{}{}{}",
+        "⏱{}{}{}",
         primary.unwrap_or_default(),
         limit_str,
         secondary.unwrap_or_default()
